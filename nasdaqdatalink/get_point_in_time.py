@@ -24,6 +24,13 @@ def get_point_in_time(datatable_code, **options):
     data = None
     page_count = 0
     while True:
+        if page_count >= ApiConfig.page_limit:
+            raise LimitExceededError(
+                Message.WARN_DATA_LIMIT_EXCEEDED % (datatable_code,
+                                                    ApiConfig.api_key
+                                                    )
+            )
+
         next_options = copy.deepcopy(options)
         next_data = PointInTime(datatable_code, pit=pit_options).data(params=next_options)
 
@@ -31,13 +38,6 @@ def get_point_in_time(datatable_code, **options):
             data = next_data
         else:
             data.extend(next_data)
-
-        if page_count >= ApiConfig.page_limit:
-            raise LimitExceededError(
-                Message.WARN_DATA_LIMIT_EXCEEDED % (datatable_code,
-                                                    ApiConfig.api_key
-                                                    )
-            )
 
         next_cursor_id = next_data.meta['next_cursor_id']
 
