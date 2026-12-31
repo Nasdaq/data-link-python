@@ -90,5 +90,4 @@ def _convert_params_to_v3(params):
             msg = Message.WARN_PARAMS_NOT_SUPPORTED % (k, v)
             warnings.warn(msg, DeprecationWarning)
             # update to the new query param if not specified already
-            if v not in params:
-                params[v] = params.pop(k)
+            params.setdefault(v, params.pop(k))
