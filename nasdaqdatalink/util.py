@@ -84,7 +84,7 @@ class Util(object):
                         old_key = key
                         for k, v in value.items():
                             key = key + '.' + k
-                            if isinstance(v, list):
+                            if isinstance(v, (list, pandas.Series)):
                                 key = key + '[]'
                             new_value[key] = v
                             key = old_key
