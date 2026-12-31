@@ -14,6 +14,15 @@ def cmp(a, b):
 
 class UtilTest(unittest.TestCase):
 
+    def test_get_nested_series_matches_list_filters(self):
+        values = pandas.Series([3, 7], index=[10, 11])
+        converted = Util.convert_options('get', params={
+            'price': {'gte': 2, 'in': values}, 'qopts': {'per_page': 5}})
+        params = converted['params']
+        self.assertIs(params['price.in[]'], values)
+        self.assertEqual(params['price.gte'], 2)
+        self.assertEqual(params['qopts.per_page'], 5)
+
     def test_methodize(self):
         self.assertEqual(
             Util.methodize(six.u('Hello World...Foo-Bar')), 'hello_worldfoo_bar')
