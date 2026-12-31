@@ -66,7 +66,7 @@ def get(dataset, **kwargs):
 def _parse_dataset_code(dataset):
     if '.' not in dataset:
         return {'code': dataset, 'column_index': None}
-    dataset_temp = dataset.split('.')
+    dataset_temp = dataset.split('.', 1)
     if not dataset_temp[1].isdigit():
         raise ValueError(Message.ERROR_COLUMN_INDEX_TYPE % dataset)
     return {'code': dataset_temp[0], 'column_index': int(dataset_temp[1])}
